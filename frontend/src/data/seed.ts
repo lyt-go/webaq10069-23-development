@@ -162,6 +162,16 @@ export const SEED_ROWS: Record<string, EntryRow[]> = {
       "id": 5, "status": "草稿", "pending": true, "abnormal": false,
       "入口路径": "/reports/chunk", "挂载路由": "/reports/chunk-analysis", "首次加载": "懒加载",
       "登记编号": "ENTR-0005", "负责人": "赵六", "生效版本": "2.5.0-alpha", "附注": "拆包报告入口，新添页面"
+    },
+    {
+      "id": 6, "status": "已确认", "pending": false, "abnormal": false,
+      "入口路径": "/", "挂载路由": "/（资源拆包站工作台）", "首次加载": "首次加载",
+      "登记编号": "ENTR-0006", "负责人": "张三", "生效版本": "2.6.0", "附注": "生产工作台入口，首开即加载 Vue 站脚本图；实际阶段传输字节在「拆包报告-加载阈值核查」核对"
+    },
+    {
+      "id": 7, "status": "已确认", "pending": false, "abnormal": false,
+      "入口路径": "/desk.html", "挂载路由": "/desk.html（现场路线图册）", "首次加载": "首次加载",
+      "登记编号": "ENTR-0007", "负责人": "赵六", "生效版本": "2.6.0", "附注": "图册生产入口：首开加载 desk.js；点击「查看沿线剖面」才按需请求 profile.js 分片，两阶段分开核对"
     }
   ],
   "dynamic": [

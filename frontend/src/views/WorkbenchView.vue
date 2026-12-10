@@ -24,6 +24,16 @@
       </div>
     </header>
 
+    <LoadCheckPanel v-if="meta.key === 'report2'" />
+
+    <section v-if="meta.key === 'entry'" class="lc-entry-bridge" data-testid="entry-load-check-bridge">
+      <div>
+        <strong>实际加载阈值核对</strong>
+        <p>入口清单只登记首次加载类型；生产入口（工作台 <code>/</code>、图册 <code>/desk.html</code>）的首开脚本与沿线按需分片，需按浏览器阶段核对真实传输字节，并由拆包报告凭证据办结首次访问核查。</p>
+      </div>
+      <RouterLink class="btn primary" to="/load-check" data-testid="entry-open-load-check">进入加载阈值核查台</RouterLink>
+    </section>
+
     <details class="cross-module-panel" v-if="crossModuleData.length">
       <summary>跨模块关联数据</summary>
       <ul class="cross-list">
@@ -128,6 +138,7 @@ import {
 import { domainFor } from '@/domain'
 import { listRows } from '@/data/local-store'
 import type { EntryRow } from '@/data/types'
+import LoadCheckPanel from '@/components/LoadCheckPanel.vue'
 
 const props = defineProps<{ moduleKey: string }>()
 const meta = moduleMeta(props.moduleKey)

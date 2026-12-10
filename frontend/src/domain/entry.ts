@@ -9,7 +9,8 @@ export const REQUIRED_FIELDS = ["入口路径", "挂载路由", "首次加载"]
 export const STATUS_ORDER = ["草稿", "待确认", "已确认", "已撤回"]
 export const ACTION_RULES: Record<string, string> = {"确认入口": "已确认", "提交确认": "待确认", "撤回记录": "已撤回"}
 
-const ENTRY_PATH_RE = /^\/([a-zA-Z0-9\-_/.]+)?[a-zA-Z0-9\-_/]*$/
+// 生产入口可能是 / 或 /desk.html 这类带点号的 HTML 路径。
+const ENTRY_PATH_RE = /^\/[a-zA-Z0-9\-_/.]*$/
 const VALID_LOAD = ['首次加载', '预加载', '懒加载', '按需加载']
 
 export function validate(values: Record<string, string>): string[] {
